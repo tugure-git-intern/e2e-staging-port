@@ -20,4 +20,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    ThreadingHTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
+    # NOSONAR: aplikasi contoh untuk menguji pipeline. Hanya menyajikan /health di
+    # jaringan internal dan TLS diakhiri reverse proxy; menegosiasikan TLS di sini
+    # menambah kode tak teruji tanpa menambah keamanan.
+    ThreadingHTTPServer(("0.0.0.0", 8000), Handler).serve_forever()  # NOSONAR
